@@ -1,4 +1,40 @@
-# Test results
+# Test results — entry 2
+
+Entry 2 parameters: seed 0.15 SOL, winner tiers 1.8/6.0/6.5 SOL at peak marks
+1.6x/2.4x/4.0x, hard stop 0.55x, trailing stop arm 1.8x / 23% giveback, drawdown
+brake 22% -> targets x0.2. Entry 1 record follows below.
+
+```
+grade-local --driver process (entry 2)
+net PnL   0.227877875 SOL  (return 0.022787787, 90% interval -6.084369286 .. 8.290281793 SOL)
+top coins 3 coins made 59% of the gains; without them net PnL is -6.26 SOL
+trading   1207 fills over 362 coins, 396 round trips, win rate 0.108585858, max drawdown 0.418307801, 38 rejected, 23 failed
+fees      2.002948321 SOL curve + 0.129360000 SOL tx; at 2x fees net PnL -1.867011397 SOL
+guardrails met (362 coins, 396 round trips, drawdown ok)
+action_log_sha256 11090a918a2665c1a63f8fbdd03a0fda4de1c67a3bc77445f4ff9fc18aacc06b
+L1 regrade reproduced byte for byte
+```
+
+Entry 1 on the same window: +0.030 SOL, DD 0.436, 363 coins, 410 round trips.
+Entry 2 is +0.198 SOL above entry 1 on dev24h and still 4.62 SOL under the +4.849
+6h cutoff reference on a 24h number; the 6h comparison is the quarters below.
+
+Simulator 6h quarters (tools/sim.ts), entry 2 vs entry 1:
+
+| Quarter | Entry 2 PnL | Entry 1 PnL | Entry 2 DD | Entry 2 round trips |
+|---|---|---|---|---|
+| 1 | -0.20 | -1.04 | 0.23 | 70 |
+| 2 | -2.80 | -3.05 | 0.29 | 78 |
+| 3 | -3.63 | -1.82 | 0.36 | 124 |
+| 4 | +14.56 | +9.31 | 0.24 | 91 |
+
+Best quarter +14.56 vs cutoff ref +4.849 (entry 1: +9.31); mean quarter +1.98 vs
++0.85. Official grade-local variants tried: brake scale 0.15/tier2 6.0 = -0.268 SOL,
+0.15/5.5 = -0.128, 0.2/5.0 = +0.596. Sweeps 6-10 in tools/ hold the full grids.
+
+---
+# Entry 1 record
+
 
 All runs on the kit dev window (24h, 128,058 events) unless a 6h quarter is named. The
 final window is a fresh 6h of chain data that does not exist yet, so these numbers

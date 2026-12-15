@@ -83,3 +83,35 @@ SOL, still 4.82 SOL under the Sharpest cutoff figure, but that is a 24h number a
 a 6h cutoff and the two are not the same bet. This is a variance-seeking entry for a
 top-10-of-~5,100 ranking, not a positive-expectancy strategy. Guardrails hold with
 room in every simulated quarter and on the graded dev window (363 coins, DD 0.436).
+
+## Entry 2 (this entry): sizing up the tier that binds, loosening the stop that kills runners
+
+Entry 1 shipped tiers 1.4/3.2/5.0, hard stop 0.68x, trail 26%, brake scale 0.3 and
+graded +0.030 SOL dev24h, sim quarters -1.04/-3.05/-1.82/+9.31. Sweeps 6-10
+(tools/sweep6.ts .. sweep10.ts, same quarter scoring: best + 0.5*mean, guardrail
+penalty) found:
+
+- Tier 3 size alone does nothing (5->9 SOL identical): the 4.0x arm rarely binds.
+  Tier 2 is the binding tier: 3.2->4.0 lifted best quarter 9.31->10.87, and with the
+  other entry-2 changes tier2 4.6/5.0/5.5/6.0/6.5 printed best quarters
+  12.37/13.08/13.73/14.56/15.30 — monotonic sizing response, not a point fit.
+- Earlier arms (1.4/2.0/3.2, 1.5/2.2/3.5) collapsed the best quarter to 3.61/5.61:
+  pyramiding into unconfirmed coins bleeds. Arms stay 1.6/2.4/4.0.
+- Hard stop 0.55x + trail 23% + brake scale 0.15-0.2 interact: sizing-only
+  (tiers 1.8/6/6.5, entry-1 stops) best quarter is only 5.20, the full entry-2 set
+  prints 14.56. Mechanism: the looser hard stop keeps the runner through its first
+  dip, the tighter trail locks it, the harder brake cuts seed bleed elsewhere.
+  Neighbourhood honesty: hard stop 0.5/0.6 and trail 20% each collapse the dev
+  runner quarter (best ~4.4/3.1), so part of the dev gain is path-specific. Entry 2
+  is therefore a differentiated variance bet beside entry 1, not a replacement.
+- Seed 0.12 variants printed similar best quarters but round trips fell to the
+  20-trip guardrail floor in one quarter (brake lockout); seed stays 0.15, keeping
+  70-124 round trips per quarter.
+
+Shipped entry 2: seed 0.15, tiers 1.8/6.0/6.5, hard stop 0.55x, trail arm 1.8x /
+23% giveback, brake 22% -> targets x0.2. Sim quarters -0.20/-2.80/-3.63/+14.56
+(mean +1.98 vs entry 1 +0.85; best +14.56 vs +9.31, cutoff ref +4.849), quarter
+drawdowns 0.23-0.36, grade-local dev24h +0.228 SOL (entry 1 +0.030), DD 0.418,
+362 coins, 396 round trips, guardrails met. Variants graded officially: brake
+scale 0.15/tier2 6.0 = -0.268, 0.15/5.5 = -0.128, 0.2/5.0 = +0.596 (best 24h, but
+sim best quarter 13.08 vs 14.56 at tier2 6.0; the final is 6h, so tier2 6.0 ships).

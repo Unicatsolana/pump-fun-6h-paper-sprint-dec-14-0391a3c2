@@ -64,9 +64,11 @@ export interface Params {
   ddBrakeScale: number;
 }
 
-// Tuned on the kit dev window (see STRATEGY.md): 0.15 SOL early seeds, winner tiers
-// 1.4 / 3.2 / 5.0 SOL armed at peak marks 1.6x / 2.4x / 4.0x, no partial, trailing
-// stop 26% under the peak mark once it reaches 1.8x, drawdown brake at 22%.
+// Entry 2, tuned on the kit dev window (see STRATEGY.md): 0.15 SOL early seeds,
+// winner tiers 1.8 / 6.0 / 6.5 SOL armed at peak marks 1.6x / 2.4x / 4.0x, no
+// partial, hard stop 0.55x (entry 1: 0.68x — the looser stop keeps a runner alive
+// through its first dip so the pyramid can arm), trailing stop 23% under the peak
+// mark once it reaches 1.8x, drawdown brake at 22% scaling targets to 20%.
 export const DEFAULT_PARAMS: Params = {
   minReserveSol: 0.3,
   maxReserveSol: 8,
@@ -81,9 +83,9 @@ export const DEFAULT_PARAMS: Params = {
   addMaxDrawdownFromPeak: 0.25,
   addMaxMult: 7,
   addMaxReserveSol: 80,
-  hardStopMult: 0.68,
+  hardStopMult: 0.55,
   trailArmMult: 1.8,
-  trailGiveback: 0.26,
+  trailGiveback: 0.23,
   timeStopSlots: 350,
   timeStopMinMult: 1.05,
   buySlippageBps: 3_500,
@@ -93,14 +95,14 @@ export const DEFAULT_PARAMS: Params = {
   partialFrac: 0,
   partialMult: 3.0,
   winner1ArmMult: 1.6,
-  winner1TargetSol: 1.4,
+  winner1TargetSol: 1.8,
   winner2ArmMult: 2.4,
-  winner2TargetSol: 3.2,
+  winner2TargetSol: 6.0,
   winner3ArmMult: 4.0,
-  winner3TargetSol: 5.0,
+  winner3TargetSol: 6.5,
   winnerAddMinMult: 1.05,
   ddBrakeAt: 0.22,
-  ddBrakeScale: 0.3,
+  ddBrakeScale: 0.2,
 };
 
 const MIN_BUY_SOL = 0.02;
